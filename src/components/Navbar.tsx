@@ -51,7 +51,6 @@ const Navbar = () => {
         </Link>
 
         <div className={styles.desktopLinks}>
-          <span className={styles.navLabel}>Index</span>
           {navLinks.map((link) => (
             <Link
               key={link.href}

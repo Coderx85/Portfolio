@@ -739,7 +739,7 @@
 /* New Home specific styles (base dossier system above is shared with NewResume) */
 
 .hero {
-  grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 0.72fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.9fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   padding-top: clamp(2.5rem, 4.5vw, 4rem);
@@ -761,8 +761,9 @@
 
 .mascotWrap {
   width: 100%;
-  max-width: 30rem;
+  max-width: 52rem;
   justify-self: end;
+  margin-right: clamp(-5rem, -3.5vw, 0rem);
 }
 
 .availabilityLine {
@@ -1050,6 +1051,7 @@
     width: min(100%, 28rem);
     max-width: none;
     justify-self: center;
+    margin-right: 0;
   }
 
   .expCapGrid {

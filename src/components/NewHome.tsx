@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
-import ConnectedMascot from "./ConnectedMascot";
+import DottedLogo from "./DottedLogo";
 import RevealSection from "./RevealSection";
 import CaseStudyShowcase from "./CaseStudyShowcase";
 import styles from "./NewHome.module.css";
@@ -144,7 +144,7 @@ export default function NewHome() {
           </a>
         </div>
         <div className={styles.mascotWrap}>
-          <ConnectedMascot />
+          <DottedLogo />
         </div>
       </header>
 

@@ -1,0 +1,23 @@
+.host {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+}
+
+.host canvas {
+  display: block;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The particle palette is built for dark, so the light theme gets a dark stage. */
+:global(html:not(.dark)) .host {
+  background: radial-gradient(110% 90% at 55% 40%, #1a2547 0%, #0b1226 62%, #070b16 100%);
+  border-radius: 1.75rem;
+  overflow: hidden;
+}
