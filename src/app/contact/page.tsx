@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import ContactPage from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact | Priyanshu",
   description:
-    "Get in touch with Priyanshu — Full Stack Developer available for full-time opportunities. Reach out to discuss web development projects, collaborations, or job opportunities.",
+    "Get in touch with Priyanshu about software engineering roles, product systems, backend platforms, and applied AI.",
   alternates: {
     canonical: "https://coderx85.vercel.app/contact",
   },
   openGraph: {
-    title: "Contact Priyanshu — Full Stack Developer",
+    title: "Contact Priyanshu — Software Engineer",
     description:
-      "Looking for a Full Stack Developer? Get in touch with Priyanshu to discuss web development projects, collaborations, or full-time opportunities.",
+      "Discuss software engineering roles, product systems, backend platforms, and applied AI with Priyanshu.",
     url: "https://coderx85.vercel.app/contact",
     type: "website",
   },
