@@ -1,28 +1,22 @@
 import type { Metadata } from "next";
-import ExperienceSection from "@/components/ExperienceSection";
+import NewExperience from "@/components/NewExperience";
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "View Priyanshu's professional experience as a Full Stack Developer — work history, internships, and contributions to production web applications using React, Node.js, Next.js, and modern technologies.",
+    "Explore Priyanshu's professional journey across frontend engineering, open-source AI, multi-tenant SaaS, and forward-deployed product development.",
   alternates: {
-    canonical: "https://coderx85.vercel.app/experience",
+    canonical: "https://coderx85.vercel.app/new-experience",
   },
   openGraph: {
-    title: "Professional Experience — Priyanshu | Full Stack Developer",
+    title: "Professional Experience | Priyanshu",
     description:
-      "Full Stack Developer with hands-on experience building scalable web applications. Explore Priyanshu's professional journey and technical contributions.",
-    url: "https://coderx85.vercel.app/experience",
+      "A chronological view of Priyanshu's roles, engineering contributions, and technology stacks.",
+    url: "https://coderx85.vercel.app/new-experience",
     type: "profile",
   },
 };
 
-const ExperiencePage = () => {
-  return (
-    <section className="mx-4 sm:mx-8 lg:mx-24 min-h-screen mt-10">
-      <ExperienceSection mode="full" />
-    </section>
-  );
-};
-
-export default ExperiencePage;
+export default function NewExperiencePage() {
+  return <NewExperience />;
+}

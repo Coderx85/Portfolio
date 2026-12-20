@@ -12,7 +12,6 @@ import {
   SiGit,
   SiGithub,
   SiGrafana,
-  SiGrocy,
   SiHelm,
   SiHono,
   SiKubernetes,
@@ -138,7 +137,7 @@ export const educationData: EduProps = {
 export const aboutData: AbtData = {
   title: "About Me",
   description:
-    "Full-stack and DevOps engineer with a B-Tech in Computer Science (2021–25). I work across the whole stack — React and Next.js frontends, Node.js and Fastify backends, and the Docker/Kubernetes/cloud infrastructure they run on. As a Forward Deployed Engineer at Adleia Labs, I took an AI-driven healthcare SaaS from zero to production in 10 weeks (40+ shipped features), building a multimodal LangGraph + Gemini Vision pipeline served over WhatsApp and Telegram. At Websmiths I built a multi-tenant SaaS backend for 100+ enterprise organizations and 5k+ users, backed by a Kafka notification microservice handling 450 req/sec, and cut production MTTR by 24%; as a Frontend Developer Intern at JarGoan my redesigns improved usability by 20.6% and cut the initial bundle size by 18%.",
+    "Full-stack and DevOps engineer with a B-Tech in Computer Science (2021–25). I work across the whole stack — React and Next.js frontends, Node.js and Fastify backends, and the Docker/Kubernetes/cloud infrastructure they run on. As a Founding Engineer at Adleia Labs, I took an AI-driven healthcare SaaS from zero to production in 10 weeks (40+ shipped features), building a multimodal LangGraph + Gemini Vision pipeline served over WhatsApp and Telegram. At Websmiths I built a multi-tenant SaaS backend for 100+ enterprise organizations and 5k+ users, backed by a Kafka notification microservice handling 450 req/sec, and cut production MTTR by 24%; as a Frontend Developer Intern at JarGoan my redesigns improved usability by 20.6% and cut the initial bundle size by 18%.",
   info: [
     {
       fieldName: "Name",
@@ -183,13 +182,13 @@ export const experienceData: IExperience = {
   // placeholder was fabricated copy, so it's replaced with a factual
   // one-liner consistent with the entries below until the field sees use.
   description:
-    "Full-stack and DevOps engineering experience across two developer internships and a current Forward Deployed Engineer role.",
+    "Engineering experience spanning frontend product work, open-source AI systems, multi-tenant SaaS, and a current Founding Engineer role.",
   items: [
     {
       id: 4,
-      title: "Forward Deployed Engineer",
+      title: "Founding Engineer",
       company: "Adleia Labs",
-      imgUrl: "https://adleia.com/adleia-logo.jpg",
+      imgUrl: "/images/experience/adleia.jpg",
       linkedin: "https://www.linkedin.com/company/adleia-labs/",
       startDate: new Date("2026-07-01"),
       // Current role: the renderers substitute "Present" (ResumePDF.tsx /
@@ -198,12 +197,12 @@ export const experienceData: IExperience = {
       // Date, so it's set equal to the start date — there is no real end
       // date yet and nothing was fabricated.
       endDate: new Date("2026-07-01"),
-      companyUrl: "https://adleia.com/",
+      companyUrl: "https://adleia.com/#team",
       description: [
         "Architected an AI-driven healthcare SaaS in Node.js, Fastify, and PostgreSQL, taking it from zero to production in 10 weeks with 40+ shipped features.",
         "Engineered a multimodal LangGraph and Gemini Vision pipeline converting food photos and health-report PDFs into nutrition insights, served via WhatsApp and Telegram chatbots.",
         "Re-architected a legacy backend into a hexagonal, feature-based design with InversifyJS, enabling a 4-tier test strategy from Vitest unit to Playwright end-to-end tests.",
-        "Executed 5 live production migrations — including React to Next.js, Better Auth, database schema, and S3 storage — gated by GitHub Actions CI/CD.",
+        "Executed 5 live production migrations, including React to Next.js, Better Auth, database schema, and S3 storage, gated by GitHub Actions CI/CD.",
       ],
       isCurrent: true,
       techStack: [
@@ -238,7 +237,7 @@ export const experienceData: IExperience = {
           level: "Intermediate",
         },
         {
-          title: "Better-auth",
+          title: "Better Auth",
           icon: SiBetterauth,
           level: "Advanced",
         },
@@ -263,7 +262,7 @@ export const experienceData: IExperience = {
           level: "Advanced",
         },
         {
-          title: "Whatsapp API",
+          title: "WhatsApp API",
           icon: SiWhatsapp,
           level: "Intermediate",
         },
@@ -276,14 +275,14 @@ export const experienceData: IExperience = {
     },
     {
       id: 0,
-      title: "Software Developer Engineer - I (Intern)",
+      title: "Software Development Engineer I (Intern)",
       company: "Websmiths",
-      imgUrl: "https://websmiths.io/images/logo/logo-dark.png",
+      imgUrl: "/images/experience/websmiths-logo-v2.png",
       startDate: new Date("2025-09-01"),
       endDate: new Date("2025-12-01"),
       companyUrl: "https://www.websmiths.io/",
       description: [
-        "Architected a secure, multi-tenant SaaS backend in Node.js and Fastify, implementing robust tenant isolation and a Role- and Attribute-Based Access Control system to onboard over 100+ enterprise organizations and 5k+ users securely.",
+        "Architected a secure, multi-tenant SaaS backend in Node.js and Fastify, implementing robust tenant isolation and a Role- and Attribute-Based Access Control system to onboard more than 100 enterprise organizations and 5k+ users securely.",
         "Engineered a high-throughput, event-driven notification microservice via Apache Kafka, reliably processing 1k+ concurrent activities at 450 req/sec with zero performance degradation.",
         "Migrated legacy backend structure to a modular monolith architecture, improving testability by 3×, reducing cross-module dependencies by 60%, and accelerating feature development.",
         "Stood up a comprehensive AWS observability and telemetry pipeline integrating Grafana, Loki, and Vector to centralize structured logging, successfully reducing production debugging latency and MTTR by 24%.",
@@ -302,7 +301,7 @@ export const experienceData: IExperience = {
           level: "Advanced",
         },
         {
-          title: "Better-auth",
+          title: "Better Auth",
           icon: SiBetterauth,
           level: "Advanced",
         },
@@ -322,7 +321,7 @@ export const experienceData: IExperience = {
           level: "Intermediate",
         },
         {
-          title: "Postgres",
+          title: "PostgreSQL",
           icon: SiPostgresql,
           level: "Advanced",
         },
@@ -396,8 +395,7 @@ export const experienceData: IExperience = {
         "Integrated third-party LLM APIs to automate content generation workflows for internal tools",
       ],
       companyUrl: "https://www.tublian.com/",
-      imgUrl:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4_zKrj1zFCWXtctXEGNS5WZfoNpMGNAcZlANSi-aqzI0gbbGX6RhGAeY&s=10",
+      imgUrl: "/images/experience/tublian.png",
       linkedin: "https://www.linkedin.com/company/Tublian",
       techStack: [
         {
@@ -417,7 +415,7 @@ export const experienceData: IExperience = {
         },
         {
           title: "Groq",
-          icon: SiGrocy,
+          icon: FaServer,
           level: "Intermediate",
         },
         {

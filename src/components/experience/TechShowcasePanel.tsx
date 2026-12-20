@@ -18,7 +18,7 @@ import type { IconType } from "react-icons/lib";
 const AXIS_X = new THREE.Vector3(1, 0, 0);
 const AXIS_Y = new THREE.Vector3(0, 1, 0);
 const TURN_ANGLE = THREE.MathUtils.degToRad(180);
-const TURN_DURATION = 2.2; // seconds — slow, confident, "premium" pace for a turn this large
+const TURN_DURATION = 0.85;
 
 // Couples the cube to the scroll gesture itself (not just the turn that
 // fires on a card change): a small pitch + parallax offset tracks how far
@@ -248,11 +248,17 @@ function PanelRig({
   activeItem,
   colors,
   scrollProgressRef,
+  manualRotationRef,
+  highlightedTechIndex,
+  onTechHover,
 }: {
   activeIndex: number;
   activeItem: PanelItem;
   colors: readonly string[];
   scrollProgressRef: { current: number };
+  manualRotationRef: { current: { x: number; y: number } };
+  highlightedTechIndex: number | null;
+  onTechHover?: (index: number | null) => void;
 }) {
   const group = useRef<THREE.Group>(null);
   const shineLight = useRef<THREE.PointLight>(null);
@@ -269,6 +275,8 @@ function PanelRig({
   const turnActive = useRef(false);
   const deltaScratch = useRef(new THREE.Quaternion());
   const scrollQuat = useMemo(() => new THREE.Quaternion(), []);
+  const manualQuat = useMemo(() => new THREE.Quaternion(), []);
+  const manualEuler = useMemo(() => new THREE.Euler(0, 0, 0, "YXZ"), []);
   // Damped-toward-target intra-card scroll progress (see the constants
   // above) — smooths raw scrollTop so the coupling doesn't jitter per frame.
   const scrollTilt = useRef(0);
@@ -355,6 +363,16 @@ function PanelRig({
     accentColorTarget.set(colors[activeIndex % colors.length]);
   }, [activeIndex, colors, accentColorTarget]);
 
+  useEffect(() => {
+    const accent = new THREE.Color(colors[activeIndex % colors.length] ?? "#ff7a1a");
+    [...featureMaterials, ...featureMaterialsBack].forEach((material, index) => {
+      const slot = index % FEATURE_SLOTS;
+      material.emissive.copy(accent);
+      material.emissiveIntensity = highlightedTechIndex === slot ? 0.55 : 0;
+      material.needsUpdate = true;
+    });
+  }, [activeIndex, colors, featureMaterials, featureMaterialsBack, highlightedTechIndex]);
+
   // On each card change, turn the cube another 150° — a real, cumulative
   // face turn, not a return-to-front nudge. Retriggering mid-turn (rapid
   // dot-nav clicks) starts the new turn from wherever the cube visually is
@@ -423,7 +441,9 @@ function PanelRig({
     scrollTilt.current = THREE.MathUtils.damp(scrollTilt.current, targetProgress, SCROLL_DAMP_LAMBDA, delta);
 
     scrollQuat.setFromAxisAngle(AXIS_X, -scrollTilt.current * SCROLL_TILT_ANGLE);
-    group.current.quaternion.copy(liveQuat.current).premultiply(scrollQuat);
+    manualEuler.set(manualRotationRef.current.x, manualRotationRef.current.y, 0);
+    manualQuat.setFromEuler(manualEuler);
+    group.current.quaternion.copy(liveQuat.current).premultiply(scrollQuat).multiply(manualQuat);
     group.current.position.y = scrollTilt.current * SCROLL_PARALLAX;
   });
 
@@ -443,6 +463,8 @@ function PanelRig({
                   ? (cubie.featureSide === "back" ? featureMaterialsBack : featureMaterials)[cubie.featureSlot!]
                   : materialByKind[cubie.kind]
               }
+              onPointerEnter={cubie.kind === "feature" ? () => onTechHover?.(cubie.featureSlot ?? null) : undefined}
+              onPointerLeave={cubie.kind === "feature" ? () => onTechHover?.(null) : undefined}
             >
               <boxGeometry args={[CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE]} />
             </mesh>
@@ -458,20 +480,62 @@ const TechShowcasePanel = ({
   activeItem,
   colors = [],
   scrollProgressRef,
+  highlightedTechIndex = null,
+  onTechHover,
   className = "h-full w-full",
 }: {
   activeIndex: number;
   activeItem: PanelItem;
   colors?: readonly string[];
-  // Intra-card scroll progress (roughly -1..1), updated by the caller on
-  // every scroll tick without triggering a React re-render — PanelRig reads
-  // it directly in useFrame. Falls back to a stationary ref when omitted.
   scrollProgressRef?: { current: number };
+  highlightedTechIndex?: number | null;
+  onTechHover?: (index: number | null) => void;
   className?: string;
 }) => {
   const fallbackScrollProgressRef = useRef(0);
+  const manualRotationRef = useRef({ x: 0, y: 0 });
+  const dragRef = useRef({ active: false, x: 0, y: 0 });
+
   return (
-    <div className={`${className} pointer-events-none`} aria-hidden="true">
+    <div
+      className={`${className} cursor-grab touch-pan-y select-none active:cursor-grabbing`}
+      role="img"
+      tabIndex={0}
+      aria-label="Interactive technology cube. Drag horizontally to rotate it, or use the arrow keys."
+      onPointerDown={(event) => {
+        dragRef.current = { active: true, x: event.clientX, y: event.clientY };
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerMove={(event) => {
+        if (!dragRef.current.active) return;
+        const dx = event.clientX - dragRef.current.x;
+        const dy = event.clientY - dragRef.current.y;
+        dragRef.current.x = event.clientX;
+        dragRef.current.y = event.clientY;
+        manualRotationRef.current.y += dx * 0.008;
+        manualRotationRef.current.x = THREE.MathUtils.clamp(
+          manualRotationRef.current.x + dy * 0.006,
+          -0.55,
+          0.55,
+        );
+      }}
+      onPointerUp={(event) => {
+        dragRef.current.active = false;
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }}
+      onPointerCancel={() => {
+        dragRef.current.active = false;
+      }}
+      onKeyDown={(event) => {
+        const step = THREE.MathUtils.degToRad(12);
+        if (event.key === "ArrowLeft") manualRotationRef.current.y -= step;
+        else if (event.key === "ArrowRight") manualRotationRef.current.y += step;
+        else if (event.key === "ArrowUp") manualRotationRef.current.x = Math.max(-0.55, manualRotationRef.current.x - step);
+        else if (event.key === "ArrowDown") manualRotationRef.current.x = Math.min(0.55, manualRotationRef.current.x + step);
+        else return;
+        event.preventDefault();
+      }}
+    >
       <Canvas
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
@@ -485,6 +549,9 @@ const TechShowcasePanel = ({
           activeItem={activeItem}
           colors={colors}
           scrollProgressRef={scrollProgressRef ?? fallbackScrollProgressRef}
+          manualRotationRef={manualRotationRef}
+          highlightedTechIndex={highlightedTechIndex}
+          onTechHover={onTechHover}
         />
       </Canvas>
     </div>
