@@ -1,7 +1,7 @@
 export const config = {
   name: "Priyanshu",
   description:
-    "Full-stack and DevOps engineer with production experience across AI-driven SaaS, multi-tenant backends, and the Node.js/Next.js/Kubernetes stack they run on.",
+    "Software engineer building from first principles — architecture, distributed systems, platform engineering, and applied AI, with a focus on evidence-driven, secure solutions.",
   profile: [
     "Software engineer with 1+ years of experience, including 10+ personal projects.",
     "Experience in full stack web development using modern technologies.",

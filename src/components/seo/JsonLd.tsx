@@ -48,14 +48,14 @@ export function getPortfolioJsonLd() {
         alternateName: ["Coderx85", "Priyanshu085", "PRiyanshuX085"],
         url: "https://coderx85.vercel.app",
         image: "https://coderx85.vercel.app/images/hero.png",
-        jobTitle: "Forward Deployed Engineer",
+        jobTitle: "Founding Engineer",
         description:
           "Full Stack Developer and DevOps Engineer with 2+ years of experience building production AI-driven SaaS and multi-tenant web applications using React, Node.js, and Next.js.",
         email: "work.priyanshu085@gmail.com",
         worksFor: {
           "@type": "Organization",
           name: "Adleia Labs",
-          url: "https://adleia.com/",
+          url: "https://adleia.com/#team",
         },
         address: {
           "@type": "PostalAddress",
