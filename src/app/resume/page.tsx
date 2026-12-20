@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import ResumePage from "./ResumeClient";
+import NewResume from "@/components/NewResume";
 
 export const metadata: Metadata = {
-  title: "Resume & Skills",
+  title: "Resume",
   description:
-    "Explore Priyanshu's resume — Full Stack Developer skilled in React, Node.js, Next.js, TypeScript, and DevOps. View technical expertise, education, or download the resume as PDF.",
+    "Review Priyanshu's engineering experience, verified outcomes, technical capabilities, education, and professional links.",
   alternates: {
-    canonical: "https://coderx85.vercel.app/resume",
+    canonical: "https://coderx85.vercel.app/new-resume",
   },
   openGraph: {
-    title: "Resume & Skills — Priyanshu | Full Stack Developer",
+    title: "Engineering Resume | Priyanshu",
     description:
-      "Full Stack Developer resume showcasing expertise in React, Node.js, Next.js, TypeScript, and modern web development. Available for full-time opportunities.",
-    url: "https://coderx85.vercel.app/resume",
+      "An evidence-first resume covering full-stack engineering, applied AI, multi-tenant systems, DevOps, and production ownership.",
+    url: "https://coderx85.vercel.app/new-resume",
     type: "profile",
   },
 };
 
-export default function ResumePageWrapper() {
-  return <ResumePage />;
+export default function NewResumePage() {
+  return <NewResume />;
 }
