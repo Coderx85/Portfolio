@@ -173,7 +173,7 @@ export const ProjectData: TProject[] = [
     id: 5,
     title: "Droxy",
     description:
-      "Droxy is a web application designed to help users manage their personal finances. It provides features for tracking expenses, creating budgets, and generating financial reports.",
+      "Droxy is a cloud storage service for uploading, organizing, and managing files, similar to Google Drive.",
     imgUrl: "/images/projects/droxy.png",
     gitUrl: "https://github.com/coderx85/droxy.git",
     previewUrl: "https://droxy.vercel.app/",

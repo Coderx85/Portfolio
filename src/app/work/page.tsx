@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import ProjectSection from "./_components/ProjectSection";
+import NewWork from "@/components/NewWork";
 
 export const metadata: Metadata = {
-  title: "Projects & Work",
+  title: "Selected Work",
   description:
-    "Browse Priyanshu's portfolio of web development projects — full stack applications built with React, Next.js, Node.js, and TypeScript. See live demos, source code, and technical breakdowns.",
+    "Explore Priyanshu's full-stack projects across cloud storage, applied AI, collaboration, productivity, and creative tools.",
   alternates: {
-    canonical: "https://coderx85.vercel.app/work",
+    canonical: "https://coderx85.vercel.app/new-work",
   },
   openGraph: {
-    title: "Projects & Work — Priyanshu | Full Stack Developer",
+    title: "Selected Work | Priyanshu",
     description:
-      "Explore production-ready web applications built by Priyanshu using React, Next.js, Node.js, and TypeScript. Live demos and GitHub source code included.",
-    url: "https://coderx85.vercel.app/work",
+      "Seven product worlds showing Priyanshu's full-stack engineering work, technology choices, live applications, and source code.",
+    url: "https://coderx85.vercel.app/new-work",
     type: "website",
   },
 };
 
-export default function WorkPageWrapper() {
-  return <ProjectSection />;
+export default function NewWorkPage() {
+  return <NewWork />;
 }
