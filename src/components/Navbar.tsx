@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/constants";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { TigerMark } from "@/components/ConnectedMascot";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
@@ -44,7 +44,7 @@ const Navbar = () => {
       <nav className={styles.nav} aria-label="Primary navigation">
         <Link href="/new-home" className={styles.brand} onClick={closeMenu}>
           <span className={styles.brandMark} aria-hidden="true">
-            <TigerMark />
+            <Image src="/logo-mark.png" alt="" width={56} height={56} priority />
           </span>
           <span>Priyanshu</span>
           <b aria-hidden="true">.</b>

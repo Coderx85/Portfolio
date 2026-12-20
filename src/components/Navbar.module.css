@@ -38,14 +38,26 @@
 
 .brandMark {
   display: inline-flex;
-  width: 1.65rem;
-  height: 1.65rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
   align-items: center;
   justify-content: center;
-  color: var(--color-accent);
+  overflow: hidden;
+  border-radius: 999px;
+  /* the logo's black outline needs a dark ground to read on the light theme */
+  background: #0b1226;
+  box-shadow: 0 0 0 1.5px var(--color-accent);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brandMark :global(svg) { width: 100%; height: 100%; }
+.brand:hover .brandMark { transform: rotate(-6deg) scale(1.06); }
+
+.brandMark :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brandMark { transform: none; }
+}
 .brand b { color: var(--color-accent); font-weight: 800; }
 
 .desktopLinks {
