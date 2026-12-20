@@ -6,6 +6,7 @@ import PageTransition from "@/components/animation/PageTransition";
 import StairTransition from "@/components/animation/StairTransition";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import JsonLd, { getPortfolioJsonLd } from "@/components/seo/JsonLd";
 
 const font = JetBrains_Mono({
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     "Priyanshu085",
     "PriyanshuX085",
     "Full Stack Developer",
-    "Forward Deployed Engineer",
+    "Founding Engineer",
     "DevOps Engineer",
     "Software Engineer",
     "Web Developer",
@@ -147,9 +148,10 @@ export default function RootLayout({
           <section className="min-h-screen flex flex-col">
             <Navbar />
             <StairTransition />
-            <PageTransition>
+           <PageTransition>
               <main className="flex-1">{children}</main>
-            </PageTransition>
+           </PageTransition>
+           <Footer />
           </section>
           <Toaster />
         </ThemeProvider>

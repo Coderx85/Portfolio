@@ -1,0 +1,167 @@
+.header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  backdrop-filter: blur(12px);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.scrolled {
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+}
+
+.nav {
+  display: flex;
+  min-height: 4.5rem;
+  max-width: 96rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 6vw, 6rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--foreground);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brandMark {
+  display: inline-flex;
+  width: 1.65rem;
+  height: 1.65rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.brandMark :global(svg) { width: 100%; height: 100%; }
+.brand b { color: var(--color-accent); font-weight: 800; }
+
+.desktopLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.navLabel {
+  margin-right: 0.55rem;
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navLink {
+  position: relative;
+  padding: 0.7rem 0.65rem;
+  color: color-mix(in srgb, var(--foreground) 62%, transparent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.navLink::after {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.35rem;
+  left: 0.65rem;
+  height: 1px;
+  background: var(--color-accent);
+  content: "";
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.navLink.active { color: var(--color-accent); }
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.navLink.active::after { transform: scaleX(1); }
+
+.themeToggle {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  margin-left: 0.55rem;
+}
+
+.mobileControls { display: none; align-items: center; gap: 0.5rem; }
+.menuButton {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.menuButton:hover, .menuButton:focus-visible { border-color: var(--color-accent); color: var(--color-accent); }
+.menuButton svg { width: 1.1rem; height: 1.1rem; }
+
+.mobilePanel {
+  display: none;
+  max-width: 96rem;
+  margin: 0.2rem 1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: var(--background);
+  padding: 1rem;
+}
+
+.mobilePanelHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  padding-bottom: 0.8rem;
+  color: var(--muted-foreground);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mobileLinks { display: grid; }
+.mobileLink {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  padding: 1rem 0;
+  color: var(--foreground);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.mobileLink > span { color: var(--color-accent); font-size: 0.68rem; letter-spacing: 0; }
+.mobileLink svg { width: 1rem; height: 1rem; color: var(--color-accent); }
+.mobileLink:hover, .mobileActive { color: var(--color-accent); }
+.mobileNote { max-width: 32ch; margin: 1rem 0 0; color: var(--muted-foreground); font-size: 0.72rem; line-height: 1.6; }
+
+@media (max-width: 959px) {
+  .desktopLinks { display: none; }
+  .mobileControls, .mobilePanel { display: flex; }
+  .mobilePanel { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .navLink, .navLink::after { transition: none; }
+}
