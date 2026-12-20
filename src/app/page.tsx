@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HeroSection from "./HomeClient";
+import NewHome from "@/components/NewHome";
 
 export const metadata: Metadata = {
   title:
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <HeroSection />;
+  return <NewHome />;
 }

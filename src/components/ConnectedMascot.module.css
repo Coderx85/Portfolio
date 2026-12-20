@@ -1,0 +1,227 @@
+.wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.stage {
+  --signal: #3157e8;
+  position: relative;
+  width: 100%;
+  height: clamp(24rem, 41vw, 34rem);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+:global(.dark) .stage {
+  --signal: #9aacff;
+}
+
+.stage::before,
+.stage::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.stage::before {
+  inset: 9% 8%;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 50%;
+}
+
+.stage::after {
+  right: 0;
+  bottom: 17%;
+  left: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.network {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  left: 50%;
+  width: min(88%, 27rem);
+  height: 84%;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  stroke-width: 1;
+}
+
+.ring circle:first-child {
+  stroke: color-mix(in srgb, var(--signal) 30%, transparent);
+}
+
+.ring path {
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+
+.face {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.face > line,
+.face .secondaryLines line,
+.ear,
+.stripes path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.face > line {
+  stroke-width: 1.5;
+  opacity: 0.58;
+}
+
+.ear {
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+
+.secondaryLines line {
+  stroke-width: 1;
+  opacity: 0.32;
+}
+
+.stripes path {
+  stroke: var(--signal);
+  stroke-width: 3;
+  opacity: 0.9;
+}
+
+.expression {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.nodes circle {
+  fill: var(--ink);
+}
+
+.nodes circle:nth-child(3n) {
+  fill: var(--signal);
+}
+
+.eyeFill circle {
+  fill: var(--signal);
+}
+
+.caption,
+.readout {
+  position: absolute;
+  z-index: 2;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.caption {
+  right: 0;
+  bottom: 15%;
+  left: 0;
+  color: var(--signal);
+  text-align: center;
+}
+
+.readoutLeft {
+  top: 29%;
+  left: 0;
+}
+
+.readoutRight {
+  top: 29%;
+  right: 0;
+  text-align: right;
+}
+
+.readoutBottom {
+  right: 0;
+  bottom: 25%;
+  left: 0;
+  text-align: center;
+}
+
+.hint {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.logoMark {
+  display: block;
+  width: 1.35em;
+  height: 1.2em;
+  overflow: visible;
+}
+
+.logoOutline,
+.logoLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logoOutline {
+  stroke-width: 9;
+}
+
+.logoLine {
+  stroke-width: 7;
+}
+
+.logoNode {
+  fill: currentColor;
+}
+
+@media (max-width: 959px) {
+  .stage {
+    height: clamp(21rem, 70vw, 28rem);
+  }
+
+  .network {
+    width: min(88%, 23rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .stage {
+    height: 21rem;
+  }
+
+  .readout {
+    font-size: 0.55rem;
+  }
+
+  .readoutLeft {
+    left: 0.5rem;
+  }
+
+  .readoutRight {
+    right: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+}
