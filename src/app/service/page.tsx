@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import ServiceSection from "@/components/ServiceSection";
+import NewServices from "@/components/NewServices";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Engineering Services | Priyanshu",
   description:
-    "Discover the web development services offered by Priyanshu — full stack development, frontend engineering, backend APIs, and DevOps solutions. Built with React, Next.js, Node.js, and cloud technologies.",
+    "Full-stack and DevOps engineering across product interfaces, backend systems, cloud reliability, and applied AI.",
   alternates: {
     canonical: "https://coderx85.vercel.app/service",
   },
   openGraph: {
-    title: "Web Development Services — Priyanshu | Full Stack Developer",
+    title: "Engineering Services — Priyanshu",
     description:
-      "Full stack web development services including frontend (React, Next.js), backend (Node.js), database design, and DevOps. Available for full-time roles.",
+      "Product engineering from interface to infrastructure, grounded in verified production experience.",
     url: "https://coderx85.vercel.app/service",
     type: "website",
   },
@@ -19,9 +19,7 @@ export const metadata: Metadata = {
 
 const ServicesPage = () => {
   return (
-    <section className="min-h-screen px-24">
-      <ServiceSection page="full" />
-    </section>
+    <NewServices />
   );
 };
 
