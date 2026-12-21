@@ -201,6 +201,7 @@ export const experienceData: IExperience = {
       description: [
         "Architected an AI-driven healthcare SaaS in Node.js, Fastify, and PostgreSQL, taking it from zero to production in 10 weeks with 40+ shipped features.",
         "Engineered a multimodal LangGraph and Gemini Vision pipeline converting food photos and health-report PDFs into nutrition insights, served via WhatsApp and Telegram chatbots.",
+        "Improved lab-report extraction latency by 57.5% by building a native Rust package for a whole-PDF Gemini pipeline, achieving 2.35× faster production end-to-end processing.",
         "Re-architected a legacy backend into a hexagonal, feature-based design with InversifyJS, enabling a 4-tier test strategy from Vitest unit to Playwright end-to-end tests.",
         "Executed 5 live production migrations, including React to Next.js, Better Auth, database schema, and S3 storage, gated by GitHub Actions CI/CD.",
       ],

@@ -47,7 +47,7 @@ export const caseStudies: CaseStudy[] = [
       "A clinical nutrition platform for dietitians and their clients. It became the proving ground for the architecture and delivery rules reused on later products.",
     role: "Founding / sole engineer",
     period: "Jul 2026 – present",
-    stack: ["Turborepo", "Rust (napi)", "Railway", "Telegram bot"],
+    stack: ["Turborepo", "Native Rust package", "Railway", "Telegram bot"],
     status: "Live · 6 clients as of Aug 31",
     theme: {
       accent: "#7cc24a",
@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
       mark: "N",
     },
     highlights: [
-      { value: "−57.5%", label: "Extractor runtime", note: "38,611 ms → 16,423 ms" },
+      { value: "−57.5%", label: "Lab-report extraction latency", note: "2.35× faster end-to-end · 38,611 ms → 16,423 ms" },
       { value: "0.3 days", label: "Median issue close time", note: "Previously 3.6 days" },
       { value: "16%", label: "Share of fix commits", note: "Previously 28%" },
       { value: "~360", label: "Deployments", note: "No reported failures" },
@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
         items: [
           {
             title: "The hot path moved to Rust",
-            body: "A Rust/napi rewrite reduced extractor runtime from 38,611 ms to 16,423 ms in production.",
+            body: "A native Rust package powering a whole-PDF Gemini pipeline cut lab-report extraction latency by 57.5%, from 38,611 ms to 16,423 ms in production, making end-to-end processing 2.35× faster.",
             note: "Measured",
           },
           {
