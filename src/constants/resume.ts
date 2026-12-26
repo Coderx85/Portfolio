@@ -56,57 +56,55 @@ import {
   TCategory,
   TTechStack,
 } from "@/types";
-import {
-  FastifyOriginalIcon,
-  NextjsOriginalIcon,
-  PrometheusOriginalIcon,
-  TypescriptOriginalIcon,
-  TailwindcssOriginalIcon,
-  PostgresqlOriginalIcon,
-  MongodbOriginalIcon,
-  DockerOriginalIcon,
-  KubernetesOriginalIcon,
-  GrafanaOriginalIcon,
-  NodejsOriginalIcon,
-  JavascriptOriginalIcon,
-  BashOriginalIcon,
-  PythonOriginalIcon,
-  AppwriteOriginalIcon,
-  VercelOriginalIcon,
-  NestjsOriginalIcon,
-  ReactOriginalIcon,
-  Html5OriginalIcon,
-  FastapiOriginalIcon,
-  GoOriginalIcon,
-  ExpressOriginalIcon,
-  JenkinsOriginalIcon,
-  WebpackOriginalIcon,
-  ViteOriginalIcon,
-  RabbitmqOriginalIcon,
-  RedisOriginalIcon,
-  AmazonwebservicesOriginalWordmarkIcon,
-  NginxOriginalIcon,
-  ApacheOriginalIcon,
-  UbuntuOriginalIcon,
-  VuejsOriginalIcon,
-  JestPlainIcon,
-  HelmOriginalIcon,
-  BunOriginalIcon,
-  DenojsOriginalIcon,
-  Html5PlainIcon,
-  Css3PlainIcon,
-  JavascriptPlainIcon,
-  PlaywrightOriginalIcon,
-  ZigOriginalIcon,
-  RustOriginalIcon,
-  RailwayOriginalIcon,
-  GooglecloudOriginalWordmarkIcon,
-  GooglecloudOriginalIcon,
-  PulumiOriginalIcon,
-  K6OriginalIcon,
-  SqliteOriginalIcon,
-  VitestOriginalIcon,
-} from "@devicon/react";
+import FastifyOriginalIcon from "@devicon/react/fastify/original";
+import NextjsOriginalIcon from "@devicon/react/nextjs/original";
+import PrometheusOriginalIcon from "@devicon/react/prometheus/original";
+import TypescriptOriginalIcon from "@devicon/react/typescript/original";
+import TailwindcssOriginalIcon from "@devicon/react/tailwindcss/original";
+import PostgresqlOriginalIcon from "@devicon/react/postgresql/original";
+import MongodbOriginalIcon from "@devicon/react/mongodb/original";
+import DockerOriginalIcon from "@devicon/react/docker/original";
+import KubernetesOriginalIcon from "@devicon/react/kubernetes/original";
+import GrafanaOriginalIcon from "@devicon/react/grafana/original";
+import NodejsOriginalIcon from "@devicon/react/nodejs/original";
+import JavascriptOriginalIcon from "@devicon/react/javascript/original";
+import BashOriginalIcon from "@devicon/react/bash/original";
+import PythonOriginalIcon from "@devicon/react/python/original";
+import AppwriteOriginalIcon from "@devicon/react/appwrite/original";
+import VercelOriginalIcon from "@devicon/react/vercel/original";
+import NestjsOriginalIcon from "@devicon/react/nestjs/original";
+import ReactOriginalIcon from "@devicon/react/react/original";
+import Html5OriginalIcon from "@devicon/react/html5/original";
+import FastapiOriginalIcon from "@devicon/react/fastapi/original";
+import GoOriginalIcon from "@devicon/react/go/original";
+import ExpressOriginalIcon from "@devicon/react/express/original";
+import JenkinsOriginalIcon from "@devicon/react/jenkins/original";
+import WebpackOriginalIcon from "@devicon/react/webpack/original";
+import ViteOriginalIcon from "@devicon/react/vite/original";
+import RabbitmqOriginalIcon from "@devicon/react/rabbitmq/original";
+import RedisOriginalIcon from "@devicon/react/redis/original";
+import AmazonwebservicesOriginalWordmarkIcon from "@devicon/react/amazonwebservices/original-wordmark";
+import NginxOriginalIcon from "@devicon/react/nginx/original";
+import ApacheOriginalIcon from "@devicon/react/apache/original";
+import UbuntuOriginalIcon from "@devicon/react/ubuntu/original";
+import VuejsOriginalIcon from "@devicon/react/vuejs/original";
+import JestPlainIcon from "@devicon/react/jest/plain";
+import HelmOriginalIcon from "@devicon/react/helm/original";
+import BunOriginalIcon from "@devicon/react/bun/original";
+import DenojsOriginalIcon from "@devicon/react/denojs/original";
+import Html5PlainIcon from "@devicon/react/html5/plain";
+import Css3PlainIcon from "@devicon/react/css3/plain";
+import JavascriptPlainIcon from "@devicon/react/javascript/plain";
+import PlaywrightOriginalIcon from "@devicon/react/playwright/original";
+import ZigOriginalIcon from "@devicon/react/zig/original";
+import RustOriginalIcon from "@devicon/react/rust/original";
+import RailwayOriginalIcon from "@devicon/react/railway/original";
+import GooglecloudOriginalWordmarkIcon from "@devicon/react/googlecloud/original-wordmark";
+import GooglecloudOriginalIcon from "@devicon/react/googlecloud/original";
+import PulumiOriginalIcon from "@devicon/react/pulumi/original";
+import K6OriginalIcon from "@devicon/react/k6/original";
+import SqliteOriginalIcon from "@devicon/react/sqlite/original";
+import VitestOriginalIcon from "@devicon/react/vitest/original";
 import {
   FaAsymmetrik,
   FaBuilding,

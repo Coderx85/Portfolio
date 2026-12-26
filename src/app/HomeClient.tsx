@@ -82,14 +82,14 @@ const HeroBlock = () => (
       className="flex w-full mt-5 xl:w-fit gap-4 items-center pb-32"
     >
       <Link
-        href="/new-work"
+        href="/work"
         className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-accent text-primary hover:bg-accent/80 hover:shadow-lg hover:shadow-accent/25 transition-all duration-300 group"
       >
         Explore my work
         <FiArrowRight className="text-sm group-hover:translate-x-1 transition-transform duration-300" />
       </Link>
       <Link
-        href="/new-resume"
+        href="/resume"
         className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border-2 border-accent/50 text-foreground hover:bg-accent hover:border-accent hover:text-primary hover:shadow-lg hover:shadow-accent/20 transition-all duration-300"
       >
         View résumé
@@ -348,18 +348,19 @@ const OrbitViz = ({
 };
 
 const CaseStudiesBlock = () => {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const dirRef = useRef(1);
-  const prevIdxRef = useRef<number | null>(null);
+  const [{ activeIdx, direction }, setSelection] = useState({
+    activeIdx: null as number | null,
+    direction: 1,
+  });
 
   const handleEnter = (i: number) => {
-    if (prevIdxRef.current !== null) dirRef.current = i > prevIdxRef.current ? 1 : -1;
-    prevIdxRef.current = i;
-    setActiveIdx(i);
+    setSelection((previous) => ({
+      activeIdx: i,
+      direction: previous.activeIdx === null || i > previous.activeIdx ? 1 : -1,
+    }));
   };
   const handleLeave = () => {
-    prevIdxRef.current = null;
-    setActiveIdx(null);
+    setSelection((previous) => ({ ...previous, activeIdx: null }));
   };
 
   return (
@@ -378,7 +379,7 @@ const CaseStudiesBlock = () => {
         </p>
         <div className="flex flex-col">
           {caseStudies.map((cs) => (
-            <Link key={cs.index} href="/new-work" className="flex justify-between items-start py-6 border-b border-white/10 group">
+            <Link key={cs.index} href="/work" className="flex justify-between items-start py-6 border-b border-white/10 group">
               <div className="flex flex-col gap-1 max-w-xl">
                 <span className="text-xs uppercase tracking-widest">
                   <span className="text-accent">{cs.index}</span>
@@ -392,7 +393,7 @@ const CaseStudiesBlock = () => {
           ))}
         </div>
         <div className="mt-8">
-          <Link href="/new-work" className="text-sm text-muted-foreground hover:text-accent transition-colors duration-300">
+          <Link href="/work" className="text-sm text-muted-foreground hover:text-accent transition-colors duration-300">
             Explore all engineering work →
           </Link>
         </div>
@@ -449,9 +450,9 @@ const CaseStudiesBlock = () => {
             ) : (
               <motion.div
                 key={activeIdx}
-                initial={{ opacity: 0, y: dirRef.current * 10 }}
+                initial={{ opacity: 0, y: direction * 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -dirRef.current * 10 }}
+                exit={{ opacity: 0, y: -direction * 10 }}
                 transition={{ duration: 0.2 }}
                 className="flex flex-col gap-3"
               >
@@ -465,7 +466,7 @@ const CaseStudiesBlock = () => {
                   {caseStudies[activeIdx].description}
                 </p>
                 <Link
-                  href="/new-work"
+                  href="/work"
                   className="mt-1 inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80 transition-colors"
                 >
                   Explore this work
@@ -476,7 +477,7 @@ const CaseStudiesBlock = () => {
           </AnimatePresence>
 
           <div className="mt-10">
-            <Link href="/new-work" className="text-sm text-muted-foreground hover:text-accent transition-colors duration-300">
+            <Link href="/work" className="text-sm text-muted-foreground hover:text-accent transition-colors duration-300">
               Explore all engineering work →
             </Link>
           </div>
@@ -600,7 +601,7 @@ const ExperienceCapabilitiesBlock = () => (
         ))}
       </div>
       <Link
-        href="/new-experience"
+        href="/experience"
         className="mt-6 inline-block text-sm text-muted-foreground hover:text-accent transition-colors duration-300"
       >
         View experience →
@@ -617,7 +618,7 @@ const ExperienceCapabilitiesBlock = () => (
         ))}
       </div>
       <Link
-        href="/new-resume"
+        href="/resume"
         className="mt-6 inline-block text-sm text-muted-foreground hover:text-accent transition-colors duration-300"
       >
         Explore capabilities →
@@ -676,7 +677,7 @@ const ProjectsNotesBlock = () => (
       ))}
     </div>
     <Link
-      href="/new-work"
+      href="/work"
       className="mt-6 inline-block text-sm text-muted-foreground hover:text-accent transition-colors duration-300"
     >
       All projects →

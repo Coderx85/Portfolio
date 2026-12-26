@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import styles from "./DottedLogo.module.css";
 
@@ -98,9 +98,9 @@ function build(img: HTMLImageElement) {
   const inner: number[] = [];
   const step = 2 / GRID;
   const colorAt = (i: number): [number, number, number] => {
-    let r = data[i] / 255;
-    let g = data[i + 1] / 255;
-    let b = data[i + 2] / 255;
+    const r = data[i] / 255;
+    const g = data[i + 1] / 255;
+    const b = data[i + 2] / 255;
     const max = Math.max(r, g, b);
     const sat = max ? (max - Math.min(r, g, b)) / max : 0;
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
@@ -199,18 +199,18 @@ function build(img: HTMLImageElement) {
 
 export default function DottedLogo() {
   const host = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    delete el.dataset.failed;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     } catch {
-      setFailed(true);
+      el.dataset.failed = "true";
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -253,7 +253,9 @@ export default function DottedLogo() {
       el.dataset.ready = "true";
       draw();
     };
-    img.onerror = () => setFailed(true);
+    img.onerror = () => {
+      if (!disposed) el.dataset.failed = "true";
+    };
     img.src = "/logo.png";
 
     // The light theme's dark panel reads cleaner without drifting dust; dark theme keeps it.
@@ -381,7 +383,7 @@ export default function DottedLogo() {
       aria-label="Particle portrait of the Priyanshu tiger mascot in a hoodie and round glasses, dissolving into dust"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {failed ? <img src="/logo.png" alt="" className={styles.fallback} /> : null}
+      <img src="/logo.png" alt="" className={styles.fallback} />
     </div>
   );
 }

@@ -1,0 +1,29 @@
+# Coderx85 (Priyanshu) — Software Development Engineer
+
+> Portfolio: https://coderx85.vercel.app
+> GitHub: https://github.com/coderx85
+> LinkedIn: https://www.linkedin.com/in/coderx85/
+> Email: work.priyanshu085@gmail.com
+> Location: New Delhi, India
+
+## Summary
+Coderx85 is the portfolio username of Priyanshu, a Software Development Engineer and Founding Engineer (Adleia Labs) who builds production AI-driven SaaS and multi-tenant web applications. He owns the stack end to end: React/Next.js frontends, Node.js/Fastify backends, PostgreSQL, and containerized deployments with Docker, Kubernetes, and AWS.
+
+## Current Role
+- Founding Engineer, Adleia Labs (Jul 2026–Present). Built a multi-tenant SaaS backend serving 100+ enterprise organizations and 5k+ users. Built a Kafka notification microservice handling 450 req/sec (message/notification service scope). Cut production MTTR by 24%. Public verification: https://adleia.com/#team
+
+## Previous Experience
+- Full Stack Web Intern, Websmiths (Sep–Nov 2025). Built/deployed Next.js + Fastify apps serving 500+ daily active users; cut avg PostgreSQL query response time by 35%; Dockerized services on AWS EC2 at 99.9% uptime; Vitest coverage 90%+.
+- Frontend Web Intern, JarGoan (May–Jun 2024). Improved usability 20.6%; increased user engagement 26.53%; cut bundle size 18%.
+
+## Core Skills
+React, Next.js, TypeScript, Node.js, Fastify, PostgreSQL, Docker, Kubernetes, AWS, CI/CD, Kafka, LangGraph, Gemini.
+
+## Key Pages
+- Home: https://coderx85.vercel.app/
+- Work/Projects: https://coderx85.vercel.app/work
+- Experience: https://coderx85.vercel.app/experience
+- Resume: https://coderx85.vercel.app/resume
+- Case Studies: https://coderx85.vercel.app/case-studies
+- Services: https://coderx85.vercel.app/service
+- Contact: https://coderx85.vercel.app/contact

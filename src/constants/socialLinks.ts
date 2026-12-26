@@ -1,4 +1,5 @@
-import { LinkedinOriginalIcon, TwitterOriginalIcon } from "@devicon/react";
+import LinkedinOriginalIcon from "@devicon/react/linkedin/original";
+import TwitterOriginalIcon from "@devicon/react/twitter/original";
 import { ISocialLinks } from "../types";
 import { FaEnvelope, FaGithub, FaReddit } from "react-icons/fa";
 

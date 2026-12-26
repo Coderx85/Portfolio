@@ -248,6 +248,38 @@
   line-height: 1.6;
 }
 
+.aboutAnswers {
+  margin-top: 1rem;
+}
+
+.aboutAnswers > div {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 0;
+}
+
+.aboutAnswers h3 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.aboutAnswers p {
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.aboutAnswers a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 0.3rem;
+}
+
 .experience {
   display: grid;
   grid-template-columns: minmax(10rem, 0.34fr) minmax(0, 1fr);
@@ -579,7 +611,7 @@
 
   .index nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
   }
 
   .index nav a {
@@ -634,6 +666,7 @@
   }
 
   .sectionHeading,
+  .aboutAnswers > div,
   .experience,
   .educationList article,
   .linkList a {
@@ -641,6 +674,7 @@
   }
 
   .sectionHeading,
+  .aboutAnswers > div,
   .experience,
   .educationList article,
   .linkList a {

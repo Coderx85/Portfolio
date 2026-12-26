@@ -6,9 +6,10 @@ import CaseStudyShowcase from "./CaseStudyShowcase";
 import styles from "./NewHome.module.css";
 
 // Section order mirrors the current home composition:
-// Hero -> Selected Engineering Work -> Philosophy ->
+// Hero -> About -> Selected Engineering Work -> Philosophy ->
 // Experience + Capabilities -> Personal Projects -> Achievements.
 const sectionLinks = [
+  ["about", "About"],
   ["work", "Work"],
   ["philosophy", "Philosophy"],
   ["experience", "Experience"],
@@ -115,7 +116,8 @@ export default function NewHome() {
           <h1>From architecture to production.</h1>
           <p className={styles.subline}>Software. Systems. Infrastructure.</p>
           <p className={styles.summary}>
-            I build software by understanding problems at their core: challenging
+            I&apos;m Priyanshu (Coderx85), a Software Development Engineer. I build
+            software by understanding problems at their core: challenging
             assumptions, cutting complexity to its minimum, and engineering simple,
             secure solutions driven by business needs and technical evidence.
           </p>
@@ -128,10 +130,10 @@ export default function NewHome() {
           </p>
 
           <div className={styles.heroActions}>
-            <Link href="/new-work">
+            <Link href="/work">
               Explore my work <ArrowUpRight aria-hidden="true" />
             </Link>
-            <Link href="/new-resume" className={styles.secondaryAction}>
+            <Link href="/resume" className={styles.secondaryAction}>
               <Download aria-hidden="true" /> View résumé
             </Link>
             <Link href="/contact" className={styles.secondaryAction}>
@@ -159,6 +161,41 @@ export default function NewHome() {
         </aside>
 
         <main className={styles.content}>
+          <section id="about" className={styles.section} aria-labelledby="about-heading">
+            <div className={styles.sectionHeading}>
+              <h2 id="about-heading">About Coderx85</h2>
+              <p>Priyanshu, in brief.</p>
+            </div>
+            <div className={styles.aboutAnswers}>
+              <div>
+                <h3>Who is Coderx85?</h3>
+                <p>
+                  I&apos;m Priyanshu, a Software Development Engineer based in New Delhi,
+                  India. I&apos;m currently a Founding Engineer at{" "}
+                  <a href="https://adleia.com/#team" target="_blank" rel="noopener noreferrer">
+                    Adleia Labs
+                  </a>.
+                </p>
+              </div>
+              <div>
+                <h3>What do I build?</h3>
+                <p>
+                  I work across React and Next.js interfaces, Node.js and Fastify
+                  backends, PostgreSQL, and Docker, Kubernetes, and AWS deployments.
+                </p>
+              </div>
+              <div>
+                <h3>Where can I see the work?</h3>
+                <p>
+                  Read my <Link href="/case-studies">engineering case studies</Link>,{" "}
+                  <Link href="/work">projects</Link>, and{" "}
+                  <Link href="/experience">experience</Link>. For opportunities,{" "}
+                  <Link href="/contact">contact me</Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           <RevealSection id="work" className={styles.caseStudySection} initClassName={styles.revealInit} visibleClassName={styles.revealVisible}>
             <CaseStudyShowcase compact />
           </RevealSection>
@@ -202,7 +239,7 @@ export default function NewHome() {
                     <p className={styles.miniRoleTeaser}>{role.teaser}</p>
                   </div>
                 ))}
-                <Link href="/new-experience" className={styles.sectionFootLink}>
+                <Link href="/experience" className={styles.sectionFootLink}>
                   View experience <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
@@ -213,7 +250,7 @@ export default function NewHome() {
                     <li key={area}>{area}</li>
                   ))}
                 </ul>
-                <Link href="/new-resume" className={styles.sectionFootLink}>
+                <Link href="/resume" className={styles.sectionFootLink}>
                   Explore capabilities <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
@@ -227,7 +264,7 @@ export default function NewHome() {
             </div>
             <div className={styles.projectList}>
               {projects.map((project) => (
-                <Link key={project.title} href="/new-work">
+                <Link key={project.title} href="/work">
                   <span>
                     <span className={styles.projectTitle}>{project.title}</span>
                     <span className={styles.projectCategory}>{project.category}</span>
@@ -237,7 +274,7 @@ export default function NewHome() {
                 </Link>
               ))}
             </div>
-            <Link href="/new-work" className={styles.sectionFootLink}>
+            <Link href="/work" className={styles.sectionFootLink}>
               All projects <ArrowUpRight aria-hidden="true" />
             </Link>
           </RevealSection>
@@ -261,7 +298,7 @@ export default function NewHome() {
 
       <footer className={styles.close}>
         <p>Start with the work, stay for the details.</p>
-        <Link href="/new-work">Explore the work <ArrowUpRight aria-hidden="true" /></Link>
+        <Link href="/work">Explore the work <ArrowUpRight aria-hidden="true" /></Link>
       </footer>
     </div>
   );

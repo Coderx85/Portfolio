@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 
 // Progressively enhanced scroll reveal. Until this component mounts, the
 // section renders fully visible; the hidden start state is only applied
@@ -20,15 +21,14 @@ export default function RevealSection({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const [ready, setReady] = useState(false);
+  const ready = useHydrated();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setReady(true);
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
     const io = new IntersectionObserver(
       ([entry]) => {

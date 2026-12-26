@@ -1,13 +1,17 @@
 {
-  "name": "Priyanshu | Full Stack Developer Portfolio",
-  "short_name": "Priyanshu",
-  "description": "Full Stack Developer with 1+ years of experience building scalable web applications using React, Node.js, and Next.js. Passionate about clean architecture, open-source contributions, and delivering production-ready solutions.",
+  "name": "Coderx85 | Priyanshu — Software Development Engineer",
+  "short_name": "Coderx85",
+  "description": "Portfolio of Coderx85 (Priyanshu), Software Development Engineer and Founding Engineer. Projects and experience in React, Next.js, Node.js, DevOps, and AI-driven SaaS.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#ff7a1a",
   "orientation": "portrait-primary",
-  "categories": ["portfolio", "web development", "software engineering"],
+  "categories": [
+    "portfolio",
+    "web development",
+    "software engineering"
+  ],
   "icons": [
     {
       "src": "/images/hero.png",

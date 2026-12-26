@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { FiSun, FiMoon } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
+import { useHydrated } from "@/hooks/useHydrated";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
   // Avoid a hydration mismatch: resolvedTheme is only known client-side,
   // after next-themes reads the persisted/system preference.
-  useEffect(() => setMounted(true), []);
-
   const isDark = mounted && resolvedTheme === "dark";
 
   return (

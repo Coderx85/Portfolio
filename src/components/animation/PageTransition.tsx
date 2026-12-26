@@ -1,15 +1,22 @@
 "use client"
 
-import React from "react"
+import { useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { usePathname } from "next/navigation"
 
 const PageTransition = ({
   children
   }:{
-    children: React.ReactNode
+    children: ReactNode
   }) => {
     const pathname = usePathname()
+    const [navigation, setNavigation] = useState({ pathname, count: 0 })
+
+    if (navigation.pathname !== pathname) {
+      setNavigation({ pathname, count: navigation.count + 1 })
+    }
+
+    if (navigation.count === 0) return <>{children}</>
 
   return (
     <AnimatePresence>

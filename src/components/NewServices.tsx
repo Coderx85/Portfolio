@@ -99,7 +99,7 @@ export default function NewServices() {
             <Link href="/contact">
               Start a conversation <ArrowUpRight aria-hidden="true" />
             </Link>
-            <Link href="/new-work">
+            <Link href="/work">
               See selected work <ArrowUpRight aria-hidden="true" />
             </Link>
             <a href="#capabilities">

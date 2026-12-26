@@ -3,6 +3,7 @@
 import { caseStudies, type CaseStudy } from "@/constants/caseStudies";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -139,10 +140,12 @@ const CaseStudyShowcase = ({ compact = false }: { compact?: boolean }) => {
                         background: study.theme.logo.surface,
                       }}
                     >
-                      <img
+                      <Image
                         src={study.theme.logo.src}
                         alt=""
                         aria-hidden="true"
+                        width={64}
+                        height={64}
                         className={`h-full w-full ${study.theme.logo.fit === "cover" ? "rounded-xl object-cover" : "object-contain"}`}
                       />
                     </span>

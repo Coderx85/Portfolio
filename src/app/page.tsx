@@ -3,17 +3,17 @@ import NewHome from "@/components/NewHome";
 
 export const metadata: Metadata = {
   title:
-    "Priyanshu | Full Stack Developer — React, Node.js & Next.js Portfolio",
+    "Coderx85 | Priyanshu — Software Development Engineer",
   description:
-    "Full Stack Developer and DevOps Engineer with 2+ years of experience building production AI-driven SaaS and multi-tenant web applications using React, Node.js, and Next.js.",
+    "Coderx85 is Priyanshu, a Software Development Engineer and Founding Engineer building production SaaS with React, Next.js, Node.js, PostgreSQL, Docker, and Kubernetes.",
   alternates: {
     canonical: "https://coderx85.vercel.app",
   },
   openGraph: {
     title:
-      "Priyanshu | Full Stack Developer — React, Node.js & Next.js Portfolio",
+      "Coderx85 | Priyanshu — Software Development Engineer",
     description:
-      "Full Stack Developer and DevOps Engineer with 2+ years of experience building production AI-driven SaaS and multi-tenant web applications using React, Node.js, and Next.js.",
+      "Coderx85 is Priyanshu, a Software Development Engineer and Founding Engineer building production SaaS from interface to infrastructure.",
     url: "https://coderx85.vercel.app",
     type: "profile",
   },

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { config } from "@/lib/config";
+import { useHydrated } from "@/hooks/useHydrated";
 
 export default function GitHubStats() {
   // react-activity-calendar serializes date/SVG internals during data
@@ -12,9 +12,8 @@ export default function GitHubStats() {
   // (hydration mismatch → whole subtree regenerated). The card is data-
   // driven anyway: render a stable SSR skeleton, mount the real calendar
   // after hydration.
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const { resolvedTheme } = useTheme();
-  useEffect(() => setMounted(true), []);
 
   return (
     <motion.div

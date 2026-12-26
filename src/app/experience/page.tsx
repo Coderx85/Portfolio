@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import NewExperience from "@/components/NewExperience";
 
 export const metadata: Metadata = {
-  title: "Experience",
+  title: "Coderx85 | Software Engineering Experience",
   description:
-    "Explore Priyanshu's professional journey across frontend engineering, open-source AI, multi-tenant SaaS, and forward-deployed product development.",
+    "Priyanshu's software engineering experience across frontend development, open-source AI, multi-tenant SaaS, and product delivery. Founding Engineer at Adleia Labs.",
   alternates: {
-    canonical: "https://coderx85.vercel.app/new-experience",
+    canonical: "https://coderx85.vercel.app/experience",
   },
   openGraph: {
-    title: "Professional Experience | Priyanshu",
+    title: "Coderx85 | Engineering Experience of Priyanshu",
     description:
-      "A chronological view of Priyanshu's roles, engineering contributions, and technology stacks.",
-    url: "https://coderx85.vercel.app/new-experience",
+      "Professional experience across frontend engineering, open-source AI, multi-tenant SaaS, and production product delivery.",
+    url: "https://coderx85.vercel.app/experience",
     type: "profile",
   },
 };

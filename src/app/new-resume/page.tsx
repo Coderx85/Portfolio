@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   title: "Resume",
   description:
     "Engineering experience, verified outcomes, technical capabilities, and professional links.",
-  alternates: { canonical: "https://coderx85.vercel.app/new-resume" },
+  alternates: { canonical: "https://coderx85.vercel.app/resume" },
+  robots: { index: false, follow: true },
 };
 
 export default function NewResumePage() {

@@ -10,9 +10,14 @@
 }
 
 .fallback {
+  display: none;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.host[data-failed="true"] .fallback {
+  display: block;
 }
 
 /* The particle palette is built for dark, so the light theme gets a dark stage. */

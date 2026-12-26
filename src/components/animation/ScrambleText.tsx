@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { useScramble } from "use-scramble";
 import { motion, MotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,14 @@ interface ScrambleTextProps extends MotionProps {
   cycleDuration?: number;
 }
 
+const subscribeToReducedMotion = (onChange: () => void) => {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const getReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const getServerReducedMotion = () => false;
+
 export const ScrambleText = ({
   text,
   className,
@@ -48,17 +56,13 @@ export const ScrambleText = ({
   ...props
 }: ScrambleTextProps) => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotion,
+    getServerReducedMotion,
+  );
   const isArray = Array.isArray(text);
   const currentText = isArray ? text[currentTextIndex] : text;
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(query.matches);
-    const onChange = () => setReducedMotion(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
 
   // use-scramble already collapses its own per-character jitter to a single
   // frame when the OS has prefers-reduced-motion set, so no extra handling

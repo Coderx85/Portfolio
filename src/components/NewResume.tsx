@@ -141,7 +141,7 @@ export default function NewResume() {
                   </a>
                 );
               })}
-              <Link href="/new-work">
+              <Link href="/work">
                 <span className={styles.iconChip}>
                   <Briefcase aria-hidden="true" />
                 </span>
@@ -206,7 +206,7 @@ export default function NewResume() {
             </ul>
             <p className={styles.coreStackNote}>
               Role-by-role tool stacks are on the{" "}
-              <Link href="/new-experience">experience page</Link>.
+              <Link href="/experience">experience page</Link>.
             </p>
           </RevealSection>
 
@@ -272,7 +272,7 @@ export default function NewResume() {
                 </ul>
               </div>
 
-              <Link href="/new-experience" className={styles.archiveCta}>
+              <Link href="/experience" className={styles.archiveCta}>
                 Full experience history <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>

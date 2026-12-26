@@ -10,9 +10,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
+  const url = `https://coderx85.vercel.app/case-studies/${slug}`;
   return {
-    title: `${study.name} Case Study`,
+    title: `Coderx85 | ${study.name} Case Study`,
     description: study.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `Coderx85 | ${study.name} Case Study by Priyanshu`,
+      description: study.summary,
+      url,
+      type: "article",
+    },
   };
 }
 

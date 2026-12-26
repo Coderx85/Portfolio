@@ -33,9 +33,9 @@ export function getPortfolioJsonLd() {
         "@type": "WebSite",
         "@id": "https://coderx85.vercel.app/#website",
         url: "https://coderx85.vercel.app",
-        name: "Priyanshu | Full Stack Developer Portfolio",
+        name: "Coderx85 — Priyanshu",
         description:
-          "Full Stack Developer and DevOps Engineer with 2+ years of experience building production AI-driven SaaS and multi-tenant web applications using React, Node.js, and Next.js.",
+          "Portfolio of Coderx85 (Priyanshu), a Software Development Engineer and Founding Engineer building production SaaS with React, Next.js, Node.js, and cloud infrastructure.",
         publisher: {
           "@id": "https://coderx85.vercel.app/#person",
         },
@@ -45,12 +45,12 @@ export function getPortfolioJsonLd() {
         "@type": "Person",
         "@id": "https://coderx85.vercel.app/#person",
         name: "Priyanshu",
-        alternateName: ["Coderx85", "Priyanshu085", "PRiyanshuX085"],
+        alternateName: ["Coderx85", "Priyanshu085", "Priyanshux085"],
         url: "https://coderx85.vercel.app",
         image: "https://coderx85.vercel.app/images/hero.png",
         jobTitle: "Founding Engineer",
         description:
-          "Full Stack Developer and DevOps Engineer with 2+ years of experience building production AI-driven SaaS and multi-tenant web applications using React, Node.js, and Next.js.",
+          "Full Stack Developer and DevOps Engineer building production AI-driven SaaS and multi-tenant web applications with React, Next.js, Node.js, PostgreSQL, Docker, and Kubernetes.",
         email: "work.priyanshu085@gmail.com",
         worksFor: {
           "@type": "Organization",
@@ -79,13 +79,16 @@ export function getPortfolioJsonLd() {
           "Software Engineering",
           "DevOps",
           "Open Source",
+          "PostgreSQL",
+          "Docker",
+          "Kubernetes",
         ],
       },
       {
         "@type": "ProfilePage",
         "@id": "https://coderx85.vercel.app/#profilepage",
         url: "https://coderx85.vercel.app",
-        name: "Priyanshu — Full Stack Developer Portfolio",
+        name: "Coderx85 | Priyanshu — Software Development Engineer",
         isPartOf: {
           "@id": "https://coderx85.vercel.app/#website",
         },

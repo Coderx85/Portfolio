@@ -1,11 +1,19 @@
 "use client"
 import { AnimatePresence } from 'framer-motion'
 import { usePathname } from 'next/navigation'
-import React from 'react'
+import { useState } from 'react'
 import Stairs from './Stairs'
 
 const StairTransition = () => {
   const pathname = usePathname()
+  const [navigation, setNavigation] = useState({ pathname, count: 0 })
+
+  if (navigation.pathname !== pathname) {
+    setNavigation({ pathname, count: navigation.count + 1 })
+  }
+
+  if (navigation.count === 0) return null
+
   return (
     <>
       <AnimatePresence mode='wait'>

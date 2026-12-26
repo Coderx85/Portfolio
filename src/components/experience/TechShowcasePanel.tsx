@@ -280,11 +280,7 @@ function PanelRig({
   // Damped-toward-target intra-card scroll progress (see the constants
   // above) — smooths raw scrollTop so the coupling doesn't jitter per frame.
   const scrollTilt = useRef(0);
-  const accentColorTarget = useMemo(
-    () => new THREE.Color(colors[0] ?? "#9ca3af"),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
+  const accentColorTarget = useMemo(() => new THREE.Color("#9ca3af"), []);
   const reducedMotion = useRef(false);
   const hasMounted = useRef(false);
 

@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import NewWork from "@/components/NewWork";
 
 export const metadata: Metadata = {
-  title: "Selected Work",
+  title: "Coderx85 | Full-Stack Projects",
   description:
-    "Explore Priyanshu's full-stack projects across cloud storage, applied AI, collaboration, productivity, and creative tools.",
+    "Full-stack projects by Priyanshu across cloud storage, applied AI, collaboration, and developer tools. Built with Next.js, Node.js, TypeScript, and PostgreSQL.",
   alternates: {
-    canonical: "https://coderx85.vercel.app/new-work",
+    canonical: "https://coderx85.vercel.app/work",
   },
   openGraph: {
-    title: "Selected Work | Priyanshu",
+    title: "Coderx85 | Full-Stack Projects by Priyanshu",
     description:
-      "Seven product worlds showing Priyanshu's full-stack engineering work, technology choices, live applications, and source code.",
-    url: "https://coderx85.vercel.app/new-work",
+      "Full-stack projects showing product engineering from interface to infrastructure, with live demos and source code.",
+    url: "https://coderx85.vercel.app/work",
     type: "website",
   },
 };

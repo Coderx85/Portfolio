@@ -42,7 +42,7 @@ const Navbar = () => {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <nav className={styles.nav} aria-label="Primary navigation">
-        <Link href="/new-home" className={styles.brand} onClick={closeMenu}>
+        <Link href="/" className={styles.brand} onClick={closeMenu}>
           <span className={styles.brandMark} aria-hidden="true">
             <Image src="/logo-mark.png" alt="" width={56} height={56} priority />
           </span>

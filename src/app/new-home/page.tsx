@@ -5,7 +5,8 @@ export const metadata: Metadata = {
   title: "Home",
   description:
     "Software engineering portfolio covering architecture, distributed systems, platform engineering, and applied AI.",
-  alternates: { canonical: "https://coderx85.vercel.app/new-home" },
+  alternates: { canonical: "https://coderx85.vercel.app/" },
+  robots: { index: false, follow: true },
 };
 
 export default function NewHomePage() {
